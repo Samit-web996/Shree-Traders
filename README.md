@@ -2,6 +2,16 @@
 
 A MERN mini ERP for a Madhya Pradesh wholesaler. Create customer and product records, price a draft, confirm stock, reverse a sale or issue a printable invoice. The dashboard links to filtered orders and stock movements.
 
+## Project walkthrough
+
+[Watch or download the 3-minute 24-second demo](deliverables/Shree-Demo.mp4) to see how a stock shortage is resolved before invoicing.
+
+- Technical report in [PDF](deliverables/Technical-Report.pdf) or [editable Word](deliverables/Technical-Report.docx)
+- [Sample GST invoice](deliverables/invoice.pdf)
+- Dashboard screenshots for [desktop](deliverables/desktop.png) and [mobile](deliverables/mobile.png)
+
+![Shree Traders dashboard with monthly sales, order counts and low-stock alerts](deliverables/desktop.png)
+
 ## Quick demo
 
 Use Node.js 22.22+ and npm. From the repository root run
