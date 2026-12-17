@@ -1,0 +1,10 @@
+import { MongoMemoryReplSet } from "mongodb-memory-server-core";
+import { randomBytes } from "node:crypto";
+import { serve } from "./app.js";
+import { seed } from "./fixtures.js";
+const db = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+process.env.MONGO_URI = db.getUri("demo");
+process.env.JWT_SECRET = randomBytes(48).toString("hex");
+await serve();
+await seed();
+console.log("Demo data ready. This session is temporary.");
