@@ -1,0 +1,9 @@
+node_modules/
+.env
+work/
+dist/
+*.zip
+*.log
+*.webm
+*.mp4
+*.bundle

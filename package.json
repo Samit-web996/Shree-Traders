@@ -1,0 +1,35 @@
+{
+  "name": "task-d-table-analytics",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "seed": "node --env-file-if-exists=.env server/seed.js",
+    "build": "vite build client",
+    "test": "node --test tests/*.test.js",
+    "demo": "node server/demo.js"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^1.94.0",
+    "mongoose": "^8.24.15",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "to-words": "^4.10.0",
+    "zod": "^4.6.7"
+  },
+  "private": true,
+  "devDependencies": {
+    "vite": "^6.4.6",
+    "mongodb-memory-server-core": "^10.4.3",
+    "prettier": "^3.10.3"
+  }
+}
