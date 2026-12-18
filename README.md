@@ -37,6 +37,8 @@ These public credentials are for local evaluation only. Seed adds five customers
 
 ### Role permissions
 
+Each successful sign-in opens the dashboard at `/`, including after signing out from a different page. Refreshing a page during an active session keeps that page open.
+
 Both accounts work with the same business records. Dashboard figures and product balances cover the whole company. Sign in using separate browser sessions to compare permissions on the same order.
 
 | Action | Admin | Sales User |

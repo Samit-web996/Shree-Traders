@@ -8,6 +8,7 @@ import {
   Link,
   Navigate,
   useLocation,
+  useNavigate,
 } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -39,6 +40,7 @@ function Brand() {
   );
 }
 function Login({ enter, expired }) {
+  const navigate = useNavigate();
   const { busy, run, alert } = useAction();
   return (
     <div className="login">
@@ -49,6 +51,7 @@ function Login({ enter, expired }) {
           run(async () => {
             const user = await api("login", "POST", body);
             sessionStorage.setItem("session", JSON.stringify(user));
+            navigate("/", { replace: true });
             enter(user);
           });
         }}
