@@ -270,6 +270,12 @@ export function Order() {
                 </button>
               )}
             </Header>
+            {status === "Confirmed" && !admin && (
+              <p className="sub">
+                Only an admin can cancel this confirmed order. Once invoiced,
+                the order cannot be cancelled.
+              </p>
+            )}
             {alert}
             <section>
               <div className="row">

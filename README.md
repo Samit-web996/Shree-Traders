@@ -35,6 +35,20 @@ $env:MONGOMS_SYSTEM_BINARY = 'C:\Program Files\MongoDB\Server\8.2\bin\mongod.exe
 
 These public credentials are for local evaluation only. Seed adds five customers and ten products, including two low-stock examples. Both roles can maintain records, manage drafts, confirm, invoice and view reports. Only Admin can delete customers/products or cancel confirmed orders.
 
+### Role permissions
+
+Both accounts work with the same business records. Dashboard figures and product balances cover the whole company. Sign in using separate browser sessions to compare permissions on the same order.
+
+| Action | Admin | Sales User |
+|---|---|---|
+| View shared records, stock history and dashboard | Yes | Yes |
+| Add or edit customers and products | Yes | Yes |
+| Delete customers or products | Yes | No |
+| Create, edit, cancel or confirm drafts | Yes | Yes |
+| Cancel a confirmed order and restore stock | Yes | No |
+| Invoice a confirmed order | Yes | Yes |
+| Edit or cancel an invoiced order | No | No |
+
 ## Persistent setup
 
 1. Use a dedicated MongoDB replica set or Atlas database with transactions enabled. A standalone server cannot commit multi-document sales.

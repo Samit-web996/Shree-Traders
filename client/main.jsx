@@ -79,14 +79,21 @@ function Login({ enter, expired }) {
   );
 }
 function Dashboard() {
+  const { role } = React.useContext(Session);
   return (
     <>
-      <Header title="Dashboard">
+      <Header title={role === "Admin" ? "Admin dashboard" : "Sales dashboard"}>
         <Link className="button" to="/orders/new">
           <Plus />
           New order
         </Link>
       </Header>
+      <p className="sub">
+        Figures cover all Shree Traders orders.{" "}
+        {role === "Admin"
+          ? "You can delete customers and products and cancel confirmed orders."
+          : "You can create and confirm orders. Ask an admin to cancel a confirmed order or delete a customer or product."}
+      </p>
       <Load path="dashboard">
         {({ sales, counts, top, low }) => (
           <>
@@ -189,7 +196,7 @@ function App() {
       </aside>
       <main>
         <small className="kicker">
-          Sales & inventory &nbsp; / &nbsp; Indore
+          {user.role} &nbsp; / &nbsp; Sales & inventory &nbsp; / &nbsp; Indore
         </small>
         <Routes key={pathname}>
           <Route path="/" element={<Dashboard />} />

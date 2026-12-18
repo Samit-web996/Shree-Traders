@@ -141,7 +141,16 @@ test("multi-line rollback, revision and reversal", async () => {
     328,
   );
   await request(path + "/cancel", "POST", undefined, sales, 403);
+  for (const token of [admin, sales]) {
+    const order = await request(path, "GET", undefined, token);
+    assert.equal(order.status, "Confirmed");
+    assert.equal(order.confirmedBy, "sales@shree.test");
+    assert.equal((await request("dashboard", "GET", undefined, token)).sales, 328);
+  }
+  assert.equal(await stock(first), 4);
+  assert.equal(await stock(second), 11);
   await request(path + "/cancel", "POST");
+  assert.equal((await request(path, "GET", undefined, sales)).status, "Cancelled");
   await request(path + "/cancel", "POST", undefined, admin, 409);
   assert.equal(await stock(second), 13);
   const ledger = await request("products/" + first + "/ledger");
